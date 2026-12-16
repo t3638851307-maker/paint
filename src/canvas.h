@@ -14,6 +14,8 @@ void reset_canvas(Canvas *c);
 void print_canvas(const Canvas *c);
 void free_canvas(Canvas *c);
 void draw_line(Canvas *c, int x0, int y0, int x1, int y1);
+void draw_rect(Canvas *c, int x0, int y0, int x1, int y1);
+void draw_circle(Canvas *c, int x0, int y0, int r);
 
 // 画面を制御する関数
 void rewind_screen(int line);  // カーソルを line 行だけ上に戻す

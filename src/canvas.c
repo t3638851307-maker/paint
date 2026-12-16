@@ -76,6 +76,33 @@ void draw_line(Canvas *c, int x0, int y0, int x1, int y1) {
         draw_point(c, x, y);
     }
 }
+void draw_rect(Canvas *c, int x0, int y0, int x1, int y1) {
+    draw_line(c, x0, y0, x1, y0);
+    draw_line(c, x1, y0, x1, y1);
+    draw_line(c, x1, y1, x0, y1);
+    draw_line(c, x0, y1, x0, y0);
+}
+void draw_circle(Canvas *c, int x0, int y0, int r) {
+    if (r < 0) {
+        return;
+    }
+    if (r == 0) {
+        draw_point(c, x0, y0);
+        return;
+    }
+    const int min_d2 = r * r - r;
+    const int max_d2 = r * r + r;
+    for (int x = x0 - r; x <= x0 + r; x++) {
+        for (int y = y0 - r; y <= y0 + r; y++) {
+            const int dx = x - x0;
+            const int dy = y - y0;
+            const int d2 = dx * dx + dy * dy;
+            if (d2 > min_d2 && d2 <= max_d2) {
+                draw_point(c, x, y);
+            }
+        }
+    }
+}
 
 // 以下は ANSI エスケープシーケンスによる画面の制御
 void rewind_screen(int line) {
